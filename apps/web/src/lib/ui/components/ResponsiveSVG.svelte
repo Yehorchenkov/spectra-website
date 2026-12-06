@@ -1,6 +1,6 @@
 <script>
 	import { twMerge } from 'tailwind-merge';
-	import { d3zoom } from '$lib/actions.svelte.js';
+	import { d3zoom } from '#lib/actions.svelte.js';
 
 	let {
 		width = $bindable(),

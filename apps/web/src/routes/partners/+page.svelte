@@ -1,10 +1,10 @@
 <script>
-    import SEO from '$lib/SEO.svelte';
+    import SEO from '#lib/SEO.svelte';
     import FunnelSimple from 'phosphor-svelte/lib/FunnelSimple';
     import SortAscending from 'phosphor-svelte/lib/SortAscending';
     import MagnifyingGlass from 'phosphor-svelte/lib/MagnifyingGlass';
-    import Select from '$lib/ui/components/Select.svelte';
-    import FilterSortBar from '$lib/ui/components/FilterSortBar.svelte';
+    import Select from '#lib/ui/components/Select.svelte';
+    import FilterSortBar from '#lib/ui/components/FilterSortBar.svelte';
 
     let { data } = $props();
 

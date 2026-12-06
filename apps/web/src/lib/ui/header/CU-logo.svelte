@@ -1,8 +1,8 @@
 <script>
     import { Button } from "bits-ui";
     import { twMerge } from "tailwind-merge";
-    // import FM_CU_BL from "$lib/images/FM_CU_BL.png?enhanced";
-    // import FM_CU_WT from "$lib/images/FM_CU_WT.png?enhanced";
+    // import FM_CU_BL from "#lib/images/FM_CU_BL.png?enhanced";
+    // import FM_CU_WT from "#lib/images/FM_CU_WT.png?enhanced";
 
     let { class: className = "hidden md:flex" } = $props();
 </script>

@@ -1,6 +1,6 @@
 <script>
     import { page } from '$app/state';
-    import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
+    import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
 </script>
 
 <div class="grid h-screen place-content-center px-4">

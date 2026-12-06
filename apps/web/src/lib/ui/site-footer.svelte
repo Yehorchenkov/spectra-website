@@ -1,11 +1,11 @@
 <script>
     import Envelope from 'phosphor-svelte/lib/Envelope';
     import MapPin from 'phosphor-svelte/lib/MapPin';
-    import IconNav from "$lib/ui/header/icon-nav.svelte";
-    import CULogo from '$lib/ui/header/CU-logo.svelte';
-    import ButtonLink from "$lib/ui/components/ButtonLink.svelte";
-    import SocialIcon from "$lib/ui/components/SocialIcon.svelte";
-    import { getLinkUrl } from '$lib/utils/helpers';
+    import IconNav from "#lib/ui/header/icon-nav.svelte";
+    import CULogo from '#lib/ui/header/CU-logo.svelte';
+    import ButtonLink from "#lib/ui/components/ButtonLink.svelte";
+    import SocialIcon from "#lib/ui/components/SocialIcon.svelte";
+    import { getLinkUrl } from '#lib/utils/helpers';
 
     let { footer } = $props();
 

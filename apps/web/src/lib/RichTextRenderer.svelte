@@ -1,6 +1,6 @@
 <script>
-    import { photoswipe } from '$lib/actions.svelte';
-    import { convertContentToHTML } from '$lib/convertHtml';
+    import { photoswipe } from '#lib/actions.svelte';
+    import { convertContentToHTML } from '#lib/convertHtml';
     import { twMerge } from "tailwind-merge";
 
     let { class: className, content } = $props();

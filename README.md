@@ -2,7 +2,7 @@
 
 ## requirements
 
-- Node.js (version 20.9.0+ or higher),
+- Node.js 22.23.5+ or 24.22.3+ (required by Payload 3.94),
 - pnpm (preferred package manager),
 - PostgreSQL.
 

@@ -4,19 +4,19 @@
     import SortAscending from 'phosphor-svelte/lib/SortAscending';
     import Tag from 'phosphor-svelte/lib/Tag';
     import Folder from 'phosphor-svelte/lib/Folder';
-    import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
-    import Order from '$lib/ui/components/Order.svelte';
-    import Filter from '$lib/ui/components/Filter.svelte';
-    import Badge from '$lib/ui/components/Badge.svelte';
-    import ProjectBadge from '$lib/ui/components/ProjectBadge.svelte';
-    import FilterSortBar from '$lib/ui/components/FilterSortBar.svelte';
-    import Pagination from '$lib/ui/components/Pagination.svelte';
-    import { EXPERT_OPINIONS_PLACEHOLDER } from '$lib/config/constants.js';
-    import { EXPERT_OPINIONS_PAGINATION_LIMIT } from '$lib/config/constants.js';
+    import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
+    import Order from '#lib/ui/components/Order.svelte';
+    import Filter from '#lib/ui/components/Filter.svelte';
+    import Badge from '#lib/ui/components/Badge.svelte';
+    import ProjectBadge from '#lib/ui/components/ProjectBadge.svelte';
+    import FilterSortBar from '#lib/ui/components/FilterSortBar.svelte';
+    import Pagination from '#lib/ui/components/Pagination.svelte';
+    import { EXPERT_OPINIONS_PLACEHOLDER } from '#lib/config/constants.js';
+    import { EXPERT_OPINIONS_PAGINATION_LIMIT } from '#lib/config/constants.js';
     import { page } from '$app/state';
-    import SEO from '$lib/SEO.svelte';
-    import { resolveSeo, getFilterContext, getPageParam } from '$lib/utils/seoFactory';
-    import { formatDateLong } from '$lib/utils/dateHelpers';
+    import SEO from '#lib/SEO.svelte';
+    import { resolveSeo, getFilterContext, getPageParam } from '#lib/utils/seoFactory';
+    import { formatDateLong } from '#lib/utils/dateHelpers';
 
     let { data } = $props();
 

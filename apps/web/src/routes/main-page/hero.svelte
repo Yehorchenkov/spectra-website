@@ -1,6 +1,6 @@
 <script>
-	import ButtonRefAnim from '$lib/ui/components/ButtonRefAnim.svelte';
-	import RichTextRenderer from '$lib/RichTextRenderer.svelte';
+	import ButtonRefAnim from '#lib/ui/components/ButtonRefAnim.svelte';
+	import RichTextRenderer from '#lib/RichTextRenderer.svelte';
 
 	let { heroContent } = $props();
 	let { title, description, image } = $derived(heroContent ?? {});

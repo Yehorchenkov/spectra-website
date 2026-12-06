@@ -1,7 +1,7 @@
 <script>
-	import Carousel from '$lib/ui/components/Carousel.svelte';
-	import ButtonRefAnim from '$lib/ui/components/ButtonRefAnim.svelte';
-	import Avatar from '$lib/ui/components/Avatar.svelte';
+	import Carousel from '#lib/ui/components/Carousel.svelte';
+	import ButtonRefAnim from '#lib/ui/components/ButtonRefAnim.svelte';
+	import Avatar from '#lib/ui/components/Avatar.svelte';
 
 	let { data } = $props();
 

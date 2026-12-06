@@ -1,10 +1,10 @@
 <script>
-	import '$lib/styles/main-menu-hover.css';
+	import '#lib/styles/main-menu-hover.css';
 	import { NavigationMenu } from 'bits-ui';
 	import { twMerge } from 'tailwind-merge';
 	import { page } from '$app/state';
-	// import { navMenu } from '$lib/config/navMenu';
-	import { getLinkUrl } from '$lib/utils/helpers';
+	// import { navMenu } from '#lib/config/navMenu';
+	import { getLinkUrl } from '#lib/utils/helpers';
 	import ModeToggler from './mode-toggler.svelte';
 
 	let { data } = $props();

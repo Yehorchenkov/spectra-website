@@ -1,7 +1,7 @@
 export const prerender = false;
 
-import { safeFetch, buildQuery } from '$lib/utils/apiHandler.js';
-import { buildSeoQuery } from '$lib/utils/seoFactory.js';
+import { safeFetch, buildQuery } from '#lib/utils/apiHandler.js';
+import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load() {
     // We use buildQuery instead of buildSelectQuery so we can pass 'sort' directly

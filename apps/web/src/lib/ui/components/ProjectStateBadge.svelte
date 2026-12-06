@@ -1,5 +1,5 @@
 <script>
-    import Badge from "$lib/ui/components/Badge.svelte";
+    import Badge from "#lib/ui/components/Badge.svelte";
     import { twMerge } from "tailwind-merge";
 
     let { state, class: className = '' } = $props();

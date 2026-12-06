@@ -1,6 +1,6 @@
 <script>
-	import DottedWorld from '$lib/ui/components/DottedWorld.svelte';
-	import ButtonRefAnim from '$lib/ui/components/ButtonRefAnim.svelte';
+	import DottedWorld from '#lib/ui/components/DottedWorld.svelte';
+	import ButtonRefAnim from '#lib/ui/components/ButtonRefAnim.svelte';
 
 	let { data } = $props();
 	const partners = $derived(data?.docs ?? []);

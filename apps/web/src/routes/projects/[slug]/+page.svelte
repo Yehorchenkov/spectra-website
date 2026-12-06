@@ -2,17 +2,17 @@
     import Coins from 'phosphor-svelte/lib/Coins';
     import Link from 'phosphor-svelte/lib/Link';
     import CalendarDots from 'phosphor-svelte/lib/CalendarDots';
-    import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
-    // import ProjectPlaceholder from '$lib/ui/components/ProjectPlaceholder.svelte';
-    import Avatar from '$lib/ui/components/Avatar.svelte';
-    import ProjectLogo from '$lib/ui/components/ProjectLogo.svelte';
-    import ProjectStateBadge from '$lib/ui/components/ProjectStateBadge.svelte';
-    import SEO from '$lib/SEO.svelte';
-    import { formatDateRange, formatDateLong } from '$lib/utils/dateHelpers.js';
+    import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
+    // import ProjectPlaceholder from '#lib/ui/components/ProjectPlaceholder.svelte';
+    import Avatar from '#lib/ui/components/Avatar.svelte';
+    import ProjectLogo from '#lib/ui/components/ProjectLogo.svelte';
+    import ProjectStateBadge from '#lib/ui/components/ProjectStateBadge.svelte';
+    import SEO from '#lib/SEO.svelte';
+    import { formatDateRange, formatDateLong } from '#lib/utils/dateHelpers.js';
     import { Tabs } from "bits-ui";
 
-    import { convertContentToHTML } from '$lib/convertHtml';
-    import RichTextRenderer from '$lib/RichTextRenderer.svelte';
+    import { convertContentToHTML } from '#lib/convertHtml';
+    import RichTextRenderer from '#lib/RichTextRenderer.svelte';
 
     let { data } = $props();
 

@@ -1,10 +1,10 @@
 <script>
-	import '$lib/styles/app.css';
-	// import '$lib/styles/debug.css'
+	import '#lib/styles/app.css';
+	// import '#lib/styles/debug.css'
 
 	import { ModeWatcher } from 'mode-watcher';
-	import SiteHeader from '$lib/ui/site-header.svelte';
-	import SiteFooter from '$lib/ui/site-footer.svelte';
+	import SiteHeader from '#lib/ui/site-header.svelte';
+	import SiteFooter from '#lib/ui/site-footer.svelte';
 
 	let { children, data } = $props();
 

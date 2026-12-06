@@ -1,9 +1,9 @@
 <script>
-    import RichTextRenderer from '$lib/RichTextRenderer.svelte';
-    import TableOfContents from '$lib/ui/components/TableOfContents.svelte';
+    import RichTextRenderer from '#lib/RichTextRenderer.svelte';
+    import TableOfContents from '#lib/ui/components/TableOfContents.svelte';
     import CalendarDots from 'phosphor-svelte/lib/CalendarDots';
-    import SEO from '$lib/SEO.svelte';
-    import { formatDateLong } from '$lib/utils/dateHelpers';
+    import SEO from '#lib/SEO.svelte';
+    import { formatDateLong } from '#lib/utils/dateHelpers';
     
     let { data } = $props();
 

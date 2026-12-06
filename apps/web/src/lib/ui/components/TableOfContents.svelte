@@ -1,6 +1,6 @@
 <script>
     import ListBullets from 'phosphor-svelte/lib/ListBullets';
-    import { extractHeadings } from '$lib/convertHtml';
+    import { extractHeadings } from '#lib/convertHtml';
     import { twMerge } from "tailwind-merge";
     import { tick } from "svelte";
 

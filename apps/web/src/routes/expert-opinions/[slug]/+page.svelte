@@ -3,11 +3,11 @@
 	import Folder from 'phosphor-svelte/lib/Folder';
 	import Tag from 'phosphor-svelte/lib/Tag';
 
-	import Badge from '$lib/ui/components/Badge.svelte';
-	import RichTextRenderer from '$lib/RichTextRenderer.svelte';
-    import { EXPERT_OPINIONS_PLACEHOLDER } from '$lib/config/constants.js';
-	import { formatDateLong } from '$lib/utils/dateHelpers.js';
-	import SEO from '$lib/SEO.svelte';
+	import Badge from '#lib/ui/components/Badge.svelte';
+	import RichTextRenderer from '#lib/RichTextRenderer.svelte';
+    import { EXPERT_OPINIONS_PLACEHOLDER } from '#lib/config/constants.js';
+	import { formatDateLong } from '#lib/utils/dateHelpers.js';
+	import SEO from '#lib/SEO.svelte';
 
 	let { data } = $props();
 

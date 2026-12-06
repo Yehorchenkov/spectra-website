@@ -1,7 +1,7 @@
 // import { json } from '@sveltejs/kit';
 import { ofetch } from 'ofetch';
 import qs from 'qs';
-import { API_BASE } from '$lib/config/backendApi.js';
+import { API_BASE } from '#lib/config/backendApi.js';
 
 /**
  * Create a pre-configured fetch instance.

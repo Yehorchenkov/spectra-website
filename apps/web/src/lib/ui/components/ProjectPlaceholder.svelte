@@ -1,5 +1,5 @@
 <script>
-    import { PROJECTS_PLACEHOLDER } from '$lib/config/constants.js'; // Check this path matches your file structure
+    import { PROJECTS_PLACEHOLDER } from '#lib/config/constants.js'; // Check this path matches your file structure
 
     let { class: className = '', acronym = 'ACRONYM' } = $props();
 </script>

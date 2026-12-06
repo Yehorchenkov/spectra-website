@@ -3,20 +3,20 @@
 	import CalendarDots from 'phosphor-svelte/lib/CalendarDots';
 	import FunnelSimple from 'phosphor-svelte/lib/FunnelSimple';
 	import SortAscending from 'phosphor-svelte/lib/SortAscending';
-	import Avatar from '$lib/ui/components/Avatar.svelte';
-	import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
-	import Order from '$lib/ui/components/Order.svelte';
-	import Filter from '$lib/ui/components/Filter.svelte';
-	import ProjectLogo from '$lib/ui/components/ProjectLogo.svelte';
-	import ProjectStateBadge from '$lib/ui/components/ProjectStateBadge.svelte';
-	import Badge from '$lib/ui/components/Badge.svelte';
-	import FilterSortBar from '$lib/ui/components/FilterSortBar.svelte';
-	import Pagination from '$lib/ui/components/Pagination.svelte';
+	import Avatar from '#lib/ui/components/Avatar.svelte';
+	import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
+	import Order from '#lib/ui/components/Order.svelte';
+	import Filter from '#lib/ui/components/Filter.svelte';
+	import ProjectLogo from '#lib/ui/components/ProjectLogo.svelte';
+	import ProjectStateBadge from '#lib/ui/components/ProjectStateBadge.svelte';
+	import Badge from '#lib/ui/components/Badge.svelte';
+	import FilterSortBar from '#lib/ui/components/FilterSortBar.svelte';
+	import Pagination from '#lib/ui/components/Pagination.svelte';
 	import { page } from '$app/state';
-	import { PROJECTS_PAGINATION_LIMIT } from '$lib/config/constants.js';
-	import SEO from '$lib/SEO.svelte';
-    import { resolveSeo, getFilterContext, getPageParam } from '$lib/utils/seoFactory';
-	import { formatDateRange } from '$lib/utils/dateHelpers.js';
+	import { PROJECTS_PAGINATION_LIMIT } from '#lib/config/constants.js';
+	import SEO from '#lib/SEO.svelte';
+    import { resolveSeo, getFilterContext, getPageParam } from '#lib/utils/seoFactory';
+	import { formatDateRange } from '#lib/utils/dateHelpers.js';
 
 	let { data } = $props();
 

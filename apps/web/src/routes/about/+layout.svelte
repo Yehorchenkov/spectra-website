@@ -1,6 +1,6 @@
 <script>
     import { page } from "$app/state";
-	import Breadcrumb from "$lib/ui/components/Breadcrumb.svelte";
+	import Breadcrumb from "#lib/ui/components/Breadcrumb.svelte";
 
     let { children } = $props();
 

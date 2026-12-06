@@ -1,7 +1,7 @@
 <script>
     import { onMount } from 'svelte';
     import DottedMap from 'dotted-map/without-countries';
-    import precomputedMap from '$lib/maps/world-60-vertical.json';
+    import precomputedMap from '#lib/maps/world-60-vertical.json';
     import { Tooltip } from 'bits-ui';
 
     let {
