@@ -1,11 +1,11 @@
-<script lang="ts">
-	import { Pagination } from "bits-ui";
-	import CaretLeft from "phosphor-svelte/lib/CaretLeft";
-	import CaretRight from "phosphor-svelte/lib/CaretRight";
-	import DotsThree from "phosphor-svelte/lib/DotsThree";
+<script>
+	import { Pagination } from 'bits-ui';
+	import CaretLeft from 'phosphor-svelte/lib/CaretLeft';
+	import CaretRight from 'phosphor-svelte/lib/CaretRight';
+	import DotsThree from 'phosphor-svelte/lib/DotsThree';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { getPageParam } from "#lib/utils/seoFactory";
+	import { getPageParam } from '#lib/utils/seoFactory';
 
 	let { 
 		count, 
@@ -37,7 +37,7 @@
 		return itemLabelPlural || `${itemLabel}s`;
 	});
 
-	function handlePageChange(newPage: number) {
+	function handlePageChange(newPage) {
 		const url = new URL(page.url);
 
 		// Enforce trailingSlash = 'always'
@@ -54,7 +54,7 @@
 		// Use relative navigation (pathname + query + hash)
 		const next = `${url.pathname}${url.search}${url.hash}`;
 
-		goto(next, { keepFocus: true, noScroll: false });
+		goto(next, { replace: true, reset: false });
   	}
 
 	// function handlePageChange(newPage: number) {

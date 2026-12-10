@@ -49,7 +49,7 @@
 			? `${url.pathname}?${url.searchParams.toString()}`
 			: url.pathname;
 
-		goto(next, { replaceState: true, noScroll: true, keepFocus: true });
+		goto(next, { replace: true, reset: false });
 	}
 </script>
 

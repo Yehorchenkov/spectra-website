@@ -29,9 +29,8 @@
         url.searchParams.delete('page');
 
         goto(url.toString(), { 
-            keepFocus: true, 
-            noScroll: true, 
-            replaceState: true 
+            replace: true, 
+            reset: false 
         });
     }
 </script>

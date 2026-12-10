@@ -53,9 +53,8 @@
         }
 
         goto(url.toString(), { 
-            replaceState: true, 
-            noScroll: true, 
-            keepFocus: true 
+            replace: true, 
+            reset: false
         });
     }
 </script>
