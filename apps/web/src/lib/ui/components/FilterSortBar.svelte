@@ -58,7 +58,7 @@
 		class="bg-muted/30 border-border w-full flex flex-col gap-4 rounded-xl border p-4 shadow-sm backdrop-blur-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
 	>
 		<!-- Left side: Filters -->
-		<div class="flex flex-1 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+		<div class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
 			{@render filters?.()}
 		</div>
 
@@ -66,7 +66,7 @@
 		<div class="bg-border hidden h-8 w-px lg:block"></div>
 
 		<!-- Right side: Sorting + Reset -->
-		<div class="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
+		<div class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
 			{@render sort?.()}
 
 			{#if showReset}

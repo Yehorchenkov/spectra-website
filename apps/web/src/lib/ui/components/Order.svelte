@@ -35,7 +35,7 @@
     }
 </script>
 
-<div class={twMerge("flex items-center justify-start gap-1.5", classMain)}>
+<div class={twMerge("flex min-w-0 max-w-full items-center justify-start gap-1.5", classMain)}>
     <Select
         {items}
         value={sortOrder}

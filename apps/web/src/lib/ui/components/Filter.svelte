@@ -59,7 +59,7 @@
     }
 </script>
 
-<div class={twMerge('flex items-center justify-start', classMain)}>
+<div class={twMerge('flex min-w-0 max-w-full items-center justify-start', classMain)}>
     <Select
         value={currentValue}
         onValueChange={handleUpdate}
