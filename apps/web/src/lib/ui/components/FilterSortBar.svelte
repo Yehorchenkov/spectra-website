@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Button } from 'bits-ui';
-	import Badge from '$lib/ui/components/Badge.svelte';
+	import Badge from '#lib/ui/components/Badge.svelte';
 	import { twMerge } from 'tailwind-merge';
 	import Broom from 'phosphor-svelte/lib/Broom'; // Fixed import path to match your others
 

@@ -1,8 +1,8 @@
 <script>
-  import { siteConfig } from '$lib/config/site';
+  import { siteConfig } from '#lib/config/site';
   import { page } from '$app/state';
-  import { dev } from '$app/environment';
-  import { normalizePath } from '$lib/utils/seoFactory';
+  import { dev } from '$app/env';
+  import { normalizePath } from '#lib/utils/seoFactory';
 
   const OG_IMAGE_VERSION = 4;
 

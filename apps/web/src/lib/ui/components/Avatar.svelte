@@ -1,6 +1,6 @@
 <script>
-    import placeholderAvatar from '$lib/images/cat_placeholder.jpg';
-    import placeholderAvatarThumbnail from '$lib/images/cat_placeholder-100x100.jpg';
+    import placeholderAvatar from '#lib/images/cat_placeholder.jpg';
+    import placeholderAvatarThumbnail from '#lib/images/cat_placeholder-100x100.jpg';
 
     let {
         class: className,

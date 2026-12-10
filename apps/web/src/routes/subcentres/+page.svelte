@@ -1,7 +1,7 @@
 <script>
-	import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
-    // import Avatar from '$lib/ui/components/Avatar.svelte';
-    import SEO from '$lib/SEO.svelte';
+	import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
+    // import Avatar from '#lib/ui/components/Avatar.svelte';
+    import SEO from '#lib/SEO.svelte';
 
 	let { data } = $props();
 

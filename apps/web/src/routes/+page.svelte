@@ -4,7 +4,7 @@
 	import Partnership from './main-page/partnership.svelte';
 	import Projects from './main-page/projects.svelte';
 	import Team from './main-page/team.svelte';
-	import SEO from '$lib/SEO.svelte';
+	import SEO from '#lib/SEO.svelte';
 	import { onMount } from 'svelte';
 
 	let { data } = $props();

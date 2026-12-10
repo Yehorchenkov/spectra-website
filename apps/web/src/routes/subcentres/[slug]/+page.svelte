@@ -1,10 +1,10 @@
 <script>
-    import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
-    import Avatar from '$lib/ui/components/Avatar.svelte';
-    import RichTextRenderer from '$lib/RichTextRenderer.svelte';
-    import ProjectStateBadge from '$lib/ui/components/ProjectStateBadge.svelte';
-    import SocialIcon from '$lib/ui/components/SocialIcon.svelte';
-    import SEO from '$lib/SEO.svelte';
+    import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
+    import Avatar from '#lib/ui/components/Avatar.svelte';
+    import RichTextRenderer from '#lib/RichTextRenderer.svelte';
+    import ProjectStateBadge from '#lib/ui/components/ProjectStateBadge.svelte';
+    import SocialIcon from '#lib/ui/components/SocialIcon.svelte';
+    import SEO from '#lib/SEO.svelte';
 
     import { Button } from 'bits-ui';
 

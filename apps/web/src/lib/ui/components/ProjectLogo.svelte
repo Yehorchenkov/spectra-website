@@ -1,5 +1,5 @@
 <script>
-    import ProjectPlaceholder from '$lib/ui/components/ProjectPlaceholder.svelte';
+    import ProjectPlaceholder from '#lib/ui/components/ProjectPlaceholder.svelte';
     import { AlertDialog } from 'bits-ui';
 
     let { project } = $props();

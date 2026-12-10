@@ -5,7 +5,7 @@
 	import DotsThree from "phosphor-svelte/lib/DotsThree";
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { getPageParam } from "$lib/utils/seoFactory";
+	import { getPageParam } from "#lib/utils/seoFactory";
 
 	let { 
 		count, 

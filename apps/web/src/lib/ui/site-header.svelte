@@ -1,10 +1,10 @@
 <script>
-    import ModeToggler from "$lib/ui/header/mode-toggler.svelte";
-    import MainNav from "$lib/ui/header/main-nav.svelte";
-    import IconNav from "$lib/ui/header/icon-nav.svelte";
-    import MobileNav from "$lib/ui/header/mobile-nav.svelte";
-    import Search from "$lib/ui/header/search.svelte";
-	import CULogo from "$lib/ui/header/CU-logo.svelte";
+    import ModeToggler from "#lib/ui/header/mode-toggler.svelte";
+    import MainNav from "#lib/ui/header/main-nav.svelte";
+    import IconNav from "#lib/ui/header/icon-nav.svelte";
+    import MobileNav from "#lib/ui/header/mobile-nav.svelte";
+    import Search from "#lib/ui/header/search.svelte";
+	import CULogo from "#lib/ui/header/CU-logo.svelte";
 
 	let { data } = $props();
 

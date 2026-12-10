@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { safeFetch, buildQuery } from '$lib/utils/apiHandler.js';
-import { NEWS_CAROUSEL_LIMIT } from '$lib/config/constants.js';
+import { safeFetch, buildQuery } from '#lib/utils/apiHandler.js';
+import { NEWS_CAROUSEL_LIMIT } from '#lib/config/constants.js';
 
 const CAROUSEL_FIELDS = ['title', 'slug', 'image', 'excerpt', 'publishDate'];
 

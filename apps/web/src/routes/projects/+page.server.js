@@ -1,8 +1,8 @@
 export const prerender = false;
 
-import { PROJECTS_PAGINATION_LIMIT, PROJECTS_SEO_SLUG } from '$lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '$lib/utils/apiHandler.js';
-import { buildSeoQuery } from '$lib/utils/seoFactory.js';
+import { PROJECTS_PAGINATION_LIMIT, PROJECTS_SEO_SLUG } from '#lib/config/constants.js';
+import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
+import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load({ url }) {
 	const projectSelectFields = [

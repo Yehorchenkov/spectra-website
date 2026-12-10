@@ -1,4 +1,4 @@
-import { safeFetch, buildQuery } from '$lib/utils/apiHandler.js';
+import { safeFetch, buildQuery } from '#lib/utils/apiHandler.js';
 
 export async function load() {
     // fetch first page with slug = privacy-policy

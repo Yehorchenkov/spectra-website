@@ -1,8 +1,8 @@
 export const prerender = false;
 
-import { NEWS_PAGINATION_LIMIT, NEWS_SEO_SLUG, NEWS_DEFAULT_FIELDS } from '$lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '$lib/utils/apiHandler.js';
-import { buildSeoQuery } from '$lib/utils/seoFactory.js';
+import { NEWS_PAGINATION_LIMIT, NEWS_SEO_SLUG, NEWS_DEFAULT_FIELDS } from '#lib/config/constants.js';
+import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
+import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load({ url }) {
 

@@ -1,11 +1,11 @@
 <script>
 	import qs from 'qs';
 
-	import Carousel from '$lib/ui/components/Carousel.svelte';
-	import ButtonRefAnim from '$lib/ui/components/ButtonRefAnim.svelte';
+	import Carousel from '#lib/ui/components/Carousel.svelte';
+	import ButtonRefAnim from '#lib/ui/components/ButtonRefAnim.svelte';
 
-	import { NEWS_CAROUSEL_LIMIT, NEWS_PLACEHOLDER } from '$lib/config/constants.js';
-	import { formatDateLong } from '$lib/utils/dateHelpers';
+	import { NEWS_CAROUSEL_LIMIT, NEWS_PLACEHOLDER } from '#lib/config/constants.js';
+	import { formatDateLong } from '#lib/utils/dateHelpers';
 
 	import CalendarDots from 'phosphor-svelte/lib/CalendarDots';
 

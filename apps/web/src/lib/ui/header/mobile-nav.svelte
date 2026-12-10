@@ -1,10 +1,10 @@
 <script>
-	import Drawer from '$lib/ui/components/Drawer.svelte';
+	import Drawer from '#lib/ui/components/Drawer.svelte';
 	import { Button } from 'bits-ui';
 	import List from 'phosphor-svelte/lib/List';
-	import ButtonLink from '$lib/ui/components/ButtonLink.svelte';
-	import IconNav from '$lib/ui/header/icon-nav.svelte';
-	import { getLinkUrl } from '$lib/utils/helpers';
+	import ButtonLink from '#lib/ui/components/ButtonLink.svelte';
+	import IconNav from '#lib/ui/header/icon-nav.svelte';
+	import { getLinkUrl } from '#lib/utils/helpers';
 	import X from 'phosphor-svelte/lib/X';
 
 	// Svelte 5 Props

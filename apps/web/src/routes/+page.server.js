@@ -1,5 +1,5 @@
-import { NEWS_CAROUSEL_LIMIT } from '$lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '$lib/utils/apiHandler.js';
+import { NEWS_CAROUSEL_LIMIT } from '#lib/config/constants.js';
+import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
 
 export async function load() {
 	const newsParams = buildQuery({

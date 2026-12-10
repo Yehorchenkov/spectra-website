@@ -1,6 +1,6 @@
 import { ImageResponse } from '@ethercorps/sveltekit-og';
-import { siteConfig } from '$lib/config/site';
-import { dev } from '$app/environment';
+import { siteConfig } from '#lib/config/site';
+import { dev } from '$app/env';
 import fs from 'node:fs';
 import path from 'node:path';
 

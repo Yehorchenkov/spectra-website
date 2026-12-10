@@ -3,14 +3,14 @@
 	import Folder from 'phosphor-svelte/lib/Folder';
 	import Tag from 'phosphor-svelte/lib/Tag';
 
-	import Badge from '$lib/ui/components/Badge.svelte';
-	import ProjectBadge from '$lib/ui/components/ProjectBadge.svelte';
-	import RichTextRenderer from '$lib/RichTextRenderer.svelte';
-	import TableOfContents from '$lib/ui/components/TableOfContents.svelte';
-	import DateBadge from '$lib/ui/components/DateBadge.svelte';
-	import EventStateBadge from '$lib/ui/components/EventStateBadge.svelte';
-	import { formatDateRange } from '$lib/utils/dateHelpers.js';
-	import SEO from '$lib/SEO.svelte';
+	import Badge from '#lib/ui/components/Badge.svelte';
+	import ProjectBadge from '#lib/ui/components/ProjectBadge.svelte';
+	import RichTextRenderer from '#lib/RichTextRenderer.svelte';
+	import TableOfContents from '#lib/ui/components/TableOfContents.svelte';
+	import DateBadge from '#lib/ui/components/DateBadge.svelte';
+	import EventStateBadge from '#lib/ui/components/EventStateBadge.svelte';
+	import { formatDateRange } from '#lib/utils/dateHelpers.js';
+	import SEO from '#lib/SEO.svelte';
 
 	let { data } = $props();
 

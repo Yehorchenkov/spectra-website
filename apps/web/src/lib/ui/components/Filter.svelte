@@ -2,7 +2,7 @@
     import { twMerge } from 'tailwind-merge';
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-    import Select from '$lib/ui/components/Select.svelte';
+    import Select from '#lib/ui/components/Select.svelte';
 
     let {
         items,
