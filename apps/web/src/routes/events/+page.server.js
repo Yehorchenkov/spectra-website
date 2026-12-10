@@ -9,7 +9,8 @@ export async function load({ url }) {
     const eventsParams = buildQuery({
         baseParams: url.searchParams,
         select: EVENTS_DEFAULT_FIELDS,
-        limit: EVENTS_PAGINATION_LIMIT || 10
+        limit: EVENTS_PAGINATION_LIMIT || 10,
+        sort: url.searchParams.get('sort') || '-startDate'
     });
 
     const projectParams = buildSelectQuery(['acronym', 'id'], 100);

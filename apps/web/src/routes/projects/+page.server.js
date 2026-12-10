@@ -22,7 +22,8 @@ export async function load({ url }) {
 	const projectParams = buildQuery({
 		baseParams: url.searchParams,
 		select: projectSelectFields,
-		limit: PROJECTS_PAGINATION_LIMIT || 10
+		limit: PROJECTS_PAGINATION_LIMIT || 10,
+		sort: url.searchParams.get('sort') || '-startDate'
 	});
 
 	const programParams = buildSelectQuery(['title', 'id'], 100);

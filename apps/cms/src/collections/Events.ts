@@ -98,7 +98,7 @@ export const Events: CollectionConfig = {
     startDate: true,
     finishDate: true,
   },
-  defaultSort: ['-publishDate', 'title'],
+  defaultSort: ['-startDate', 'title'],
   versions: {
     drafts: true,
   },
