@@ -4,7 +4,8 @@ import { includeIgnoreFile } from '@eslint/compat';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import { fileURLToPath } from 'node:url';
-const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
+// The monorepo keeps a single .gitignore at the repo root
+const gitignorePath = fileURLToPath(new URL('../../.gitignore', import.meta.url));
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [

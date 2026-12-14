@@ -3,6 +3,7 @@
     import DottedMap from 'dotted-map/without-countries';
     import precomputedMap from '#lib/maps/world-60-vertical.json';
     import { Tooltip } from 'bits-ui';
+    import { escapeHtml, toNumber } from '#lib/utils/escape.js';
 
     let {
         partners = [],
@@ -16,11 +17,15 @@
     } = $props();
 
     let svg = $state('');
+    /** @type {HTMLDivElement} */
+    let container;
     let currentTheme = $state('');
     let windowWidth = $state(1024);
     let isTooltipOpen = $state(false);
     let customAnchor = $state(null);
     let hoveredPin = $state(null);
+    /** Pin data by index; the SVG only carries data-pin-index, never CMS data in script context. */
+    let pinData = [];
 
     // Derived responsive pin radius multiplier
     const pinRadiusMultiplier = $derived(
@@ -43,12 +48,14 @@
             <animate attributeName="stroke-width" values="${strokeWidth};0" dur="2s" ${delay}repeatCount="indefinite"/>
         </circle>`;
 
-    const createPinSVG = (x, y, data) => {
-        const r = getResponsivePinRadius(data?.radius ?? defaultPinRadius);
-        const fill = getCSSColor(data?.color ?? defaultPinColor);
+    const createPinSVG = (x, y, data, index) => {
+        x = toNumber(x, 0);
+        y = toNumber(y, 0);
+        const r = getResponsivePinRadius(toNumber(data?.radius, defaultPinRadius));
+        const fill = escapeHtml(getCSSColor(data?.color ?? defaultPinColor));
         const pulse = data?.pulse !== false;
         const strokeWidth = r * 0.2;
-        const encodedData = encodeURIComponent(JSON.stringify(data));
+        const label = escapeHtml(data?.label ?? data?.name ?? '');
 
         const breatheAnimation = pulse
             ? `<animate attributeName="r" values="${r * 0.95};${r};${r * 0.95}" 
@@ -64,9 +71,8 @@
         return `
             <g class="pin">
                 <circle cx="${x}" cy="${y}" r="${r * 1.5}" fill="transparent" style="cursor:pointer"
-                    onmouseenter="window.dottedMapHandlePin(event,'${encodedData}',true)"
-                    onmouseleave="window.dottedMapHandlePin(event,'${encodedData}',false)"
-                    aria-label="${data?.label ?? ''}"/>
+                    data-pin-index="${index}"
+                    aria-label="${label}"/>
                 <circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" pointer-events="none">
                     ${breatheAnimation}
                 </circle>
@@ -99,7 +105,8 @@
         });
 
         const pins = map.getPoints().filter((p) => p.data);
-        const pinsOverlay = `<g data-layer="pins-top">${pins.map((p) => createPinSVG(p.x, p.y, p.data)).join('')}</g>`;
+        pinData = pins.map((p) => p.data);
+        const pinsOverlay = `<g data-layer="pins-top">${pins.map((p, i) => createPinSVG(p.x, p.y, p.data, i)).join('')}</g>`;
 
         svg = baseSvg.replace('</svg>', `${pinsOverlay}</svg>`);
         currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
@@ -109,21 +116,26 @@
         windowWidth = window.innerWidth;
         renderMap();
 
-        window.dottedMapHandlePin = (event, encodedData, isEnter) => {
-            try {
-                const pinData = JSON.parse(decodeURIComponent(encodedData));
-                if (isEnter) {
-                    customAnchor = event.currentTarget;
-                    hoveredPin = pinData;
-                    isTooltipOpen = true;
-                } else {
-                    isTooltipOpen = false;
-                    hoveredPin = null;
-                }
-            } catch (e) {
-                console.error('Error handling pin event', e);
-            }
+        // Delegated listeners: the pin markup is replaced on every render, the container is not.
+        const pinFromEvent = (event) => {
+            const target = event.target instanceof Element ? event.target.closest('[data-pin-index]') : null;
+            return target && container.contains(target) ? target : null;
         };
+        const onPointerOver = (event) => {
+            const target = pinFromEvent(event);
+            const data = target ? pinData[Number(target.getAttribute('data-pin-index'))] : null;
+            if (!data) return;
+            customAnchor = target;
+            hoveredPin = data;
+            isTooltipOpen = true;
+        };
+        const onPointerOut = (event) => {
+            if (!pinFromEvent(event)) return;
+            isTooltipOpen = false;
+            hoveredPin = null;
+        };
+        container.addEventListener('pointerover', onPointerOver);
+        container.addEventListener('pointerout', onPointerOut);
 
         const observer = new MutationObserver(() => {
             const newTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
@@ -140,7 +152,8 @@
         return () => {
             observer.disconnect();
             window.removeEventListener('resize', onResize);
-            delete window.dottedMapHandlePin;
+            container.removeEventListener('pointerover', onPointerOver);
+            container.removeEventListener('pointerout', onPointerOut);
         };
     });
 
@@ -153,7 +166,8 @@
 </script>
 
 <div class="aspect-[2/1] w-full {className}">
-    <div class="h-full w-full [&>svg]:h-full [&>svg]:w-full [&>svg]:object-contain">
+    <div bind:this={container} class="h-full w-full [&>svg]:h-full [&>svg]:w-full [&>svg]:object-contain">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- generated SVG; every CMS value in it is escaped in createPinSVG() -->
         {@html svg}
     </div>
 </div>

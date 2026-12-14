@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import { PROJECTS_PAGINATION_LIMIT, PROJECTS_SEO_SLUG } from '#lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
+import { safeFetch, buildQuery, buildSelectQuery, pickListParams } from '#lib/utils/apiHandler.js';
 import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load({ url }) {
@@ -20,10 +20,13 @@ export async function load({ url }) {
 	];
 
 	const projectParams = buildQuery({
-		baseParams: url.searchParams,
+		...pickListParams(url.searchParams, {
+			filters: ['program.id', 'projectState'],
+			sorts: ['-publishDate', 'publishDate', 'title', '-title', '-startDate', 'startDate'],
+			defaultSort: '-startDate'
+		}),
 		select: projectSelectFields,
-		limit: PROJECTS_PAGINATION_LIMIT || 10,
-		sort: url.searchParams.get('sort') || '-startDate'
+		limit: PROJECTS_PAGINATION_LIMIT || 10
 	});
 
 	const programParams = buildSelectQuery(['title', 'id'], 100);

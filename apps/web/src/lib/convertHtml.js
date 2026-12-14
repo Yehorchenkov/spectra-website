@@ -1,4 +1,5 @@
-import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html';
+import { convertLexicalToHTML, LinkHTMLConverter } from '@payloadcms/richtext-lexical/html';
+import { escapeHtml, sanitizeUrl, toNumber } from '#lib/utils/escape.js';
 
 const generateId = (text) => {
 	return text
@@ -77,67 +78,57 @@ export function extractHeadings(content) {
 	return headings;
 }
 
+const ALLOWED_HEADING_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+
+const INLINE_IMAGE_WIDTH_CLASSES = {
+	'1/4': 'w-1/4',
+	'1/3': 'w-1/3',
+	'1/2': 'w-1/2',
+	'2/3': 'w-2/3',
+	full: 'w-full'
+};
+
+/** Escaped, scheme-checked URL for an attribute. */
+const safeAttrUrl = (url) => escapeHtml(sanitizeUrl(url));
+
+// Every CMS value that goes into the HTML below must be escaped: the result is rendered with {@html}.
 export function convertContentToHTML(content) {
 	const htmlConverters = ({ defaultConverters }) => ({
 		...defaultConverters,
-		link: ({ node, nodesToHTML, providedStyleTag }) => {
-			const children = nodesToHTML({ nodes: node.children }).join('');
-			const href =
-				node?.fields?.linkType === 'internal'
-					? resolveInternalDocHref({ linkNode: node })
-					: node?.fields?.url || '#';
-
-			return `<a${providedStyleTag} href="${href}"${
-				node?.fields?.newTab ? ' rel="noopener noreferrer" target="_blank"' : ''
-			}>${children}</a>`;
-		},
-		heading: ({ node }) => {
-			const text = extractTextFromChildren(node.children);
-			const id = generateId(text);
-			const tag = node.tag || 'h2';
-			const childrenHTML = node.children
-				?.map((child) => {
-					if (child.text) {
-						let txt = child.text;
-						if (child.format & 1) txt = `<strong>${txt}</strong>`;
-						if (child.format & 2) txt = `<em>${txt}</em>`;
-						return txt;
-					}
-					return '';
-				})
-				.join('');
-			return `<${tag} id="${id}">${childrenHTML}</${tag}>`;
+		// Payload's link converter escapes the href and drops unsafe schemes (javascript:, data:, ...)
+		...LinkHTMLConverter({ internalDocToHref: resolveInternalDocHref }),
+		heading: ({ node, nodesToHTML, providedStyleTag }) => {
+			const id = generateId(extractTextFromChildren(node.children));
+			const tag = ALLOWED_HEADING_TAGS.has(node.tag) ? node.tag : 'h2';
+			// nodesToHTML runs the default (escaping) text converter on the children
+			const childrenHTML = nodesToHTML({ nodes: node.children ?? [] }).join('');
+			return `<${tag}${providedStyleTag ?? ''} id="${escapeHtml(id)}">${childrenHTML}</${tag}>`;
 		},
 		blocks: {
 			inlineImage: ({ node }) => {
-				const imagePosition = node.fields.imagePosition || 'left';
+				const image = node.fields?.image;
+				if (!image || typeof image !== 'object') return '';
+
+				const imagePosition = node.fields.imagePosition === 'right' ? 'right' : 'left';
 				const floatClass = imagePosition === 'right' ? 'float-right' : 'float-left';
 				const marginClass = imagePosition === 'right' ? 'ml-6' : 'mr-8';
-				const imageWidth = node.fields.imageWidth || '1/3';
-
-				const widthClasses = {
-					'1/4': 'w-1/4',
-					'1/3': 'w-1/3',
-					'1/2': 'w-1/2',
-					'2/3': 'w-2/3',
-					full: 'w-full'
-				};
-
-				const widthClass = widthClasses[imageWidth] || 'w-1/3';
+				const widthClass = INLINE_IMAGE_WIDTH_CLASSES[node.fields.imageWidth] || 'w-1/3';
 				const imgClasses = `${floatClass} object-cover ${widthClass} ${marginClass}`;
 
-				const src = node.fields.image.sizes?.large?.url || node.fields.image.url;
-				const alt = node.fields.image.alt || '';
+				const src = safeAttrUrl(image.sizes?.large?.url || image.url);
+				const alt = escapeHtml(image.alt || '');
 
 				return `<img class="rounded shadow ${imgClasses}" src="${src}" alt="${alt}" loading="lazy" />`;
 			},
 			imageGallery: ({ node }) => {
-				const images = node.fields.images
+				const images = (node.fields?.images ?? [])
+					.filter((image) => image && typeof image === 'object')
 					.map((image) => {
-						const lightboxSrc = image.sizes?.large?.url || image.url;
-						const lightboxWidth = image.sizes?.large?.width || image.width;
-						const lightboxHeight = image.sizes?.large?.height || image.height;
-						const thumbSrc = image.sizes?.thumbnail?.url || image.url;
+						const lightboxSrc = safeAttrUrl(image.sizes?.large?.url || image.url);
+						const lightboxWidth = toNumber(image.sizes?.large?.width ?? image.width);
+						const lightboxHeight = toNumber(image.sizes?.large?.height ?? image.height);
+						const thumbSrc = safeAttrUrl(image.sizes?.thumbnail?.url || image.url);
+						const alt = escapeHtml(image.alt || '');
 
 						return `<a
                             href="${lightboxSrc}"
@@ -150,7 +141,7 @@ export function convertContentToHTML(content) {
                         <img
                             class="object-cover w-full rounded shadow"
                             src="${thumbSrc}"
-                            alt="${image.alt || ''}"
+                            alt="${alt}"
                             loading="lazy"
                         />
                     </a>`;

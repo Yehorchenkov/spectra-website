@@ -10,7 +10,7 @@
 
 </script>
 
-<ModeWatcher />
+<ModeWatcher nonce={data.cspNonce} />
 
 <div class="flex min-h-screen flex-col">
 	<SiteHeader data={data.headerData}/>

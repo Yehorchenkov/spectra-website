@@ -1,13 +1,16 @@
 export const prerender = false;
 
 import { NEWS_PAGINATION_LIMIT, NEWS_SEO_SLUG, NEWS_DEFAULT_FIELDS } from '#lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
+import { safeFetch, buildQuery, buildSelectQuery, pickListParams } from '#lib/utils/apiHandler.js';
 import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load({ url }) {
 
 	const newsParams = buildQuery({
-		baseParams: url.searchParams,
+		...pickListParams(url.searchParams, {
+			filters: ['projects'],
+			sorts: ['-publishDate', 'publishDate', 'title', '-title']
+		}),
 		limit: NEWS_PAGINATION_LIMIT || 10,
 		select: NEWS_DEFAULT_FIELDS
 	});
