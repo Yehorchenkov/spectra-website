@@ -2,7 +2,6 @@ import type { CollectionConfig } from 'payload';
 import { slugField } from 'payload';
 import { isAdmin, isAdminFieldLevel } from '@/access/isAdmin';
 import { isAdminOrSelf } from '@/access/isAdminOrSelf';
-import { anyone } from '@/access/anyone';
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -12,7 +11,8 @@ export const Users: CollectionConfig = {
   },
   auth: true,
   access: {
-    read: anyone,
+    // Not public: account names, emails and roles must not be listable via /api/users
+    read: isAdminOrSelf,
     create: isAdmin,
     update: isAdminOrSelf,
     delete: isAdmin,

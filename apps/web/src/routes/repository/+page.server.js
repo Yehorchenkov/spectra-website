@@ -1,13 +1,13 @@
 export const prerender = false;
 
 import { OUTPUTS_PAGINATION_LIMIT, OUTPUTS_SEO_SLUG, OUTPUTS_DEFAULT_FIELDS } from '#lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
+import { safeFetch, buildQuery, buildSelectQuery, pickListParams } from '#lib/utils/apiHandler.js';
 import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load({ url }) {
 
     const outputsParams = buildQuery({
-        baseParams: url.searchParams,
+        ...pickListParams(url.searchParams),
         limit: OUTPUTS_PAGINATION_LIMIT || 30,
         select: OUTPUTS_DEFAULT_FIELDS
     });

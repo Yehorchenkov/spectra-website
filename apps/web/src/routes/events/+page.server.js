@@ -1,16 +1,19 @@
 export const prerender = false;
 
 import { EVENTS_PAGINATION_LIMIT, EVENTS_SEO_SLUG, EVENTS_DEFAULT_FIELDS } from '#lib/config/constants.js';
-import { safeFetch, buildQuery, buildSelectQuery } from '#lib/utils/apiHandler.js';
+import { safeFetch, buildQuery, buildSelectQuery, pickListParams } from '#lib/utils/apiHandler.js';
 import { buildSeoQuery } from '#lib/utils/seoFactory.js';
 
 export async function load({ url }) {
 
     const eventsParams = buildQuery({
-        baseParams: url.searchParams,
+        ...pickListParams(url.searchParams, {
+            filters: ['projects', 'eventState'],
+            sorts: ['-startDate', 'startDate', 'title', '-title'],
+            defaultSort: '-startDate'
+        }),
         select: EVENTS_DEFAULT_FIELDS,
-        limit: EVENTS_PAGINATION_LIMIT || 10,
-        sort: url.searchParams.get('sort') || '-startDate'
+        limit: EVENTS_PAGINATION_LIMIT || 10
     });
 
     const projectParams = buildSelectQuery(['acronym', 'id'], 100);

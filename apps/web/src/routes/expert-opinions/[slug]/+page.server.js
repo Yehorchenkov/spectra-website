@@ -3,12 +3,11 @@ export const prerender = false;
 import { error } from '@sveltejs/kit';
 import { safeFetch, buildQuery } from '#lib/utils/apiHandler.js';
 
-export async function load({ params, url }) {
+export async function load({ params }) {
     const { slug } = params;
 
     // 1. Build the query for the CMS
     const queryParams = buildQuery({
-        baseParams: url.searchParams,
         where: {
             slug: { equals: slug }
         }
