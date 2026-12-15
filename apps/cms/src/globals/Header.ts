@@ -2,6 +2,7 @@ import { GlobalConfig } from 'payload'
 import { anyone } from '@/access/anyone'
 import { isLoggedIn } from '@/access/isLoggedIn'
 import { link } from '@/fields/link'
+import { visibleField } from '@/fields/visible'
 
 type NavItemType = 'link' | 'subData'
 type NavItemSiblingData = { type?: NavItemType }
@@ -69,9 +70,11 @@ export const Header: GlobalConfig = {
           },
           fields: [
             // This allows sub-items to link to Pages, External URLs, or System Routes (Collections)
-            link(), 
+            link(),
+            visibleField(),
           ],
         },
+        visibleField(),
       ],
     },
   ],

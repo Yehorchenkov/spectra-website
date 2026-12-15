@@ -2010,9 +2010,17 @@ export interface Header {
                 url?: string | null;
                 label: string;
               };
+              /**
+               * Uncheck to hide this item on the website without deleting it
+               */
+              enabled?: boolean | null;
               id?: string | null;
             }[]
           | null;
+        /**
+         * Uncheck to hide this item on the website without deleting it
+         */
+        enabled?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -2068,6 +2076,10 @@ export interface Footer {
           url?: string | null;
           label: string;
         };
+        /**
+         * Uncheck to hide this item on the website without deleting it
+         */
+        enabled?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -2128,6 +2140,10 @@ export interface Footer {
           url?: string | null;
           label: string;
         };
+        /**
+         * Uncheck to hide this item on the website without deleting it
+         */
+        enabled?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -2186,8 +2202,10 @@ export interface HeaderSelect<T extends boolean = true> {
                     url?: T;
                     label?: T;
                   };
+              enabled?: T;
               id?: T;
             };
+        enabled?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -2213,6 +2231,7 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        enabled?: T;
         id?: T;
       };
   contact?:
@@ -2242,6 +2261,7 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        enabled?: T;
         id?: T;
       };
   updatedAt?: T;

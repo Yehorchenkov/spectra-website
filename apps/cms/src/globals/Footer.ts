@@ -3,6 +3,7 @@ import { anyone } from '@/access/anyone'
 import { isLoggedIn } from '@/access/isLoggedIn'
 import { validateUrl } from '@/utils/utils'
 import { link } from '@/fields/link'
+import { visibleField } from '@/fields/visible'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
@@ -27,6 +28,7 @@ export const Footer: GlobalConfig = {
       label: 'Quick Links',
       fields: [
         link(),
+        visibleField(),
       ],
     },
     // Contact Info
@@ -83,6 +85,7 @@ export const Footer: GlobalConfig = {
       label: 'Bottom Links',
       fields: [
         link(),
+        visibleField(),
       ],
     },
   ],
